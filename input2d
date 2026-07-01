@@ -4,6 +4,8 @@ D = 2.0*R
 Re = 100.0
 MU = 0.01
 RHO = 1.0
+DELTA     = 0.011   // density contrast; referenced in ForceProjector gravity (top-level so it is sweepable)
+FREQUENCY = 0.35    // cylinder rotation frequency; referenced in ConstraintIBKinematics (top-level so it is sweepable)
 
 // grid spacing parameters
 MAX_LEVELS = 5        // maximum number of levels in locally refined grid
@@ -135,7 +137,7 @@ ForceProjector {
 
  rho_fluid = RHO
  rho_solid = rho_fluid
- gravitational_constant = 0.0,-981*0.011, 0.0
+ gravitational_constant = 0.0,-981*DELTA, 0.0
  gravity_start_time = 4.0
 }
 
@@ -231,7 +233,7 @@ ConstraintIBKinematics {
      tagged_pt_identifier             = MAX_LEVELS - 1, 0  // level, relative idx of lag point
      
      // Cylinder oscillates with U_infinity * cos(2*pi*freq*t) 
-     frequency                        = 0.35 
+     frequency                        = FREQUENCY
      U_infinity                       = 1.0
 
     // Additional prescribed velocity
